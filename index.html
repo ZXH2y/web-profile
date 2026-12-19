@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andri</title>
+    <meta name="description" content="Web profile Andri" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="shortcut icon"
+      href="./assets/icon.png"
+      class="rounded-lg"
+      type="image/x-icon"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme {
+        --font-sans: "Archivo", sans-serif;
+        --color-malam: #0d0b0b;
+        --color-salju: #e9eef0;
+        --color-kabut: #9fb0b7;
+      }
+
+      /* ===== ATUR FOTO KAMU DI SINI ===== */
+      :root {
+        --foto-tinggi: 30.5%; /* besar foto: naikkan kalau terlalu kecil, mis. 35% */
+        --foto-x: 49%; /* posisi kiri-kanan */
+        --kaki-y: 27.8%; /* titik telapak kaki menginjak tanah: kecilkan = turun */
+        --ruang-kosong: 0.038; /* ruang transparan di bawah kaki pada PNG (0.038 = 3,8% tinggi foto) */
+        --foto-terang: 0.8; /* mis. 0.75 supaya foto terang menyatu dengan malam */
+      }
+
+      /* Semua layer memakai ukuran yang sama agar gambarnya sejajar */
+      .layer {
+        @apply pointer-events-none absolute left-0 -top-[17.5%] h-[117.5%] w-full max-w-none will-change-transform;
+      }
+
+      /* Panggung seukuran gambar asli, supaya foto tetap berdiri di tanah di semua layar.
+       141svh = tinggi layer (100svh x 1.2 x 1.175) */
+      .panggung {
+        @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+        width: max(100%, calc(141svh * 2000 / 1906));
+        aspect-ratio: 2000 / 1906;
+      }
+      .foto {
+        @apply absolute w-auto max-w-none -translate-x-1/2;
+        height: var(--foto-tinggi);
+        left: var(--foto-x);
+        bottom: calc(var(--kaki-y) - var(--foto-tinggi) * var(--ruang-kosong));
+        filter: brightness(var(--foto-terang));
+      }
+      /* Bayangan di bawah kaki supaya foto terlihat menapak */
+      .bayangan {
+        @apply absolute -translate-x-1/2 translate-y-1/2;
+        height: calc(var(--foto-tinggi) * 0.09);
+        aspect-ratio: 6;
+        left: var(--foto-x);
+        bottom: calc(var(--kaki-y) + 0.2%);
+        background: radial-gradient(
+          closest-side,
+          rgb(0 0 0 / 0.95),
+          rgb(0 0 0 / 0.6) 50%,
+          transparent
+        );
+      }
+
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      a:focus-visible {
+        @apply outline-2 outline-offset-4 outline-salju;
+      }
+    </style>
+  </head>
+  <body class="bg-malam font-sans text-salju antialiased">
+    <!-- ===== HERO PARALLAX ===== -->
+    <header class="relative min-h-svh">
+      <div class="absolute inset-x-0 top-0 h-[120svh]">
+        <div data-parallax-layers class="absolute inset-0 overflow-hidden">
+          <img
+            data-parallax-layer="1"
+            src="assets/layer-1-langit.webp"
+            alt=""
+            class="layer object-cover"
+          />
+          <img
+            data-parallax-layer="2"
+            src="assets/layer-2-gunung.webp"
+            alt=""
+            class="layer object-cover"
+          />
+
+          <!-- Teks di belakang foto -->
+          <div
+            data-parallax-layer="3"
+            class="absolute inset-x-0 top-0 flex h-svh items-center justify-center will-change-transform"
+          >
+            <h1
+              class="text-[clamp(5rem,22vw,22rem)] leading-none font-extrabold tracking-tight [font-stretch:125%]"
+            >
+              Andri
+            </h1>
+          </div>
+
+          <div data-parallax-layer="4" class="layer">
+            <div class="panggung">
+              <img
+                src="assets/layer-4-tanah.webp"
+                alt=""
+                class="absolute inset-0 size-full max-w-none"
+              />
+              <div class="bayangan"></div>
+              <!-- GANTI FOTO: timpa file assets/foto-saya.png (PNG tanpa background) -->
+              <img src="assets/foto-saya.png" alt="Foto Andri" class="foto" />
+            </div>
+          </div>
+        </div>
+        <div
+          class="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-malam to-transparent"
+        ></div>
+      </div>
+
+      <nav
+        aria-label="Utama"
+        class="relative z-10 flex justify-center gap-8 p-6 font-medium sm:justify-end sm:px-12"
+      >
+        <a href="#tentang" class="py-2 hover:underline underline-offset-8"
+          >Tentang</a
+        >
+        <a href="#proyek" class="py-2 hover:underline underline-offset-8"
+          >Proyek</a
+        >
+        <a href="#kontak" class="py-2 hover:underline underline-offset-8"
+          >Kontak</a
+        >
+      </nav>
+    </header>
+
+    <!-- ===== ISI PROFIL: ganti semua teks contoh di bawah ===== -->
+    <main class="relative z-10 mx-auto max-w-5xl px-6 pt-[30svh] sm:px-12">
+      <section
+        id="tentang"
+        class="scroll-mt-16 pb-32 flex justify-center text-center"
+      >
+        <div class="">
+          <h2 class="mb-8 text-3xl font-bold [font-stretch:130%]">
+            Tentang saya
+          </h2>
+          <div>
+            <p
+              class="max-w-3xl text-2xl leading-relaxed text-pretty sm:text-3xl sm:leading-relaxed"
+            >
+              Halo, saya Andri. merupakan seorang fullstack web developer &
+              penetration tester, saya suka belajar dan menjadi pelajar karena
+              itu saya cukup menjadi generalis, saya juga suka olahraga seperti
+              muaythai dan gym.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyek" class="scroll-mt-16 pb-32">
+        <h2 class="mb-8 text-3xl font-bold [font-stretch:125%]">Proyek</h2>
+        <ul class="divide-y divide-kabut/25 border-y border-kabut/25">
+          <li>
+            <a href="#" class="group grid gap-2 py-8 sm:grid-cols-2 sm:gap-8">
+              <span
+                class="text-xl font-semibold underline-offset-8 group-hover:underline"
+                >Andri Wallet</span
+              >
+              <span class="text-kabut"
+                >membuat e-wallet sesuai dengan materi pembelajaran di code
+                politan</span
+              >
+            </a>
+          </li>
+          <li>
+            <a href="#" class="group grid gap-2 py-8 sm:grid-cols-2 sm:gap-8">
+              <span
+                class="text-xl font-semibold underline-offset-8 group-hover:underline"
+                >KGB CPNS</span
+              >
+              <span class="text-kabut"
+                >mengembangkan sistem automation update data pegawai cpns di
+                kominfo seperti kgb,tmt cpns dan masa jabatan cpns, saya buat
+                dalam bentuk website supaya compact</span
+              >
+            </a>
+          </li>
+          <li>
+            <a href="#" class="group grid gap-2 py-8 sm:grid-cols-2 sm:gap-8">
+              <span
+                class="text-xl font-semibold underline-offset-8 group-hover:underline"
+                >Dompet umkm</span
+              >
+              <span class="text-kabut"
+                >Ditengah maraknya sales sales web vibe coding yang ngadalin
+                para umkm yang lagi ngerintis, saya ber inisiatif mengembangkan
+                sistem terpusat untuk mempromosikan usaha umkm beserta lokasinya
+                di galung maloang parepare, tidak hanya itu saya juga membuatkan
+                sistem untuk mencatat pengeluaran dan pemasukan lengkap dengan
+                chartnya supaya penjual bisa menganalisa arus kas, bisa juga di
+                export ke exel dan pdf untuk keperluan rekapitulasi.
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="kontak" class="scroll-mt-16 pb-32">
+        <h2 class="mb-8 text-3xl font-bold [font-stretch:125%]">Kontak</h2>
+        <a
+          href="mailto:nama@email.com"
+          class="text-2xl font-semibold break-all underline decoration-kabut/50 underline-offset-8 hover:decoration-salju sm:text-4xl"
+          >jasonsmith0032a@email.com</a
+        >
+        <p class="mt-8 flex gap-8 text-kabut">
+          <a href="https://github.com/ZXH2y" class="py-2 hover:text-salju"
+            >GitHub</a
+          >
+          <a
+            href="linkedin.com/in/muh-andriansyah-4b7927280"
+            class="py-2 hover:text-salju"
+            >LinkedIn</a
+          >
+          <a
+            href="https://www.youtube.com/@flow932s"
+            class="py-2 hover:text-salju"
+            >You Tube</a
+          >
+        </p>
+      </section>
+    </main>
+
+    <footer class="px-6 pb-8 text-center text-sm text-kabut">
+      Efek parallax dari
+      <a
+        href="https://www.osmo.supply/"
+        target="_blank"
+        rel="noopener"
+        class="underline underline-offset-4"
+        >Osmo</a
+      >
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
